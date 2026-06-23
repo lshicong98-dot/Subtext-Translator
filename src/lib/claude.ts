@@ -7,6 +7,11 @@ export interface AnalysisResult {
   honestVersion: string;
   anotherPossibility: string[];
   disclaimer: string;
+  highlights?: {
+    hiddenAssumptionsPhrases: string[];
+    avoidedQuestionsPhrases: string[];
+    symptomPhrases: string[];
+  };
 }
 
 export async function analyzeText(text: string): Promise<AnalysisResult> {

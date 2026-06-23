@@ -1,18 +1,118 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { analyzeText, type AnalysisResult } from "./lib/claude";
 
 const DIMENSIONS = [
-  { key: "hiddenAssumptions" as const, label: "隐藏前提", color: "text-rose-600" },
-  { key: "avoidedQuestions" as const, label: "回避的问题", color: "text-orange-600" },
-  { key: "powerRelations" as const, label: "权力关系", color: "text-amber-600" },
-  { key: "normalizedThings" as const, label: "被正常化的东西", color: "text-yellow-600" },
-  { key: "symptom" as const, label: "症状所在", color: "text-violet-600" },
-  { key: "anotherPossibility" as const, label: "另一种可能", color: "text-sky-600" },
+  { key: "hiddenAssumptions" as const, label: "隐藏前提", color: "text-rose-600", highlightKey: "hiddenAssumptionsPhrases" as const, hlBg: "bg-rose-100 border-rose-300", hlPulse: "ring-rose-400" },
+  { key: "avoidedQuestions" as const, label: "回避的问题", color: "text-orange-600", highlightKey: "avoidedQuestionsPhrases" as const, hlBg: "bg-orange-100 border-orange-300", hlPulse: "ring-orange-400" },
+  { key: "powerRelations" as const, label: "权力关系", color: "text-amber-600", highlightKey: null, hlBg: "", hlPulse: "" },
+  { key: "normalizedThings" as const, label: "被正常化的东西", color: "text-yellow-600", highlightKey: null, hlBg: "", hlPulse: "" },
+  { key: "symptom" as const, label: "症状所在", color: "text-violet-600", highlightKey: "symptomPhrases" as const, hlBg: "bg-violet-100 border-violet-300", hlPulse: "ring-violet-400" },
+  { key: "anotherPossibility" as const, label: "另一种可能", color: "text-sky-600", highlightKey: null, hlBg: "", hlPulse: "" },
 ];
 
-function SkeletonCard({ wide = false }: { wide?: boolean }) {
+type HighlightKey = "hiddenAssumptionsPhrases" | "avoidedQuestionsPhrases" | "symptomPhrases";
+
+interface HighlightSpan {
+  phrase: string;
+  dimKey: typeof DIMENSIONS[number]["key"];
+  hlBg: string;
+  hlPulse: string;
+  label: string;
+}
+
+function buildHighlightMap(text: string, result: AnalysisResult): HighlightSpan[] {
+  const spans: HighlightSpan[] = [];
+  const h = result.highlights;
+  if (!h) return spans;
+
+  const mapping: { phrases: string[]; dim: typeof DIMENSIONS[number] }[] = [
+    { phrases: h.hiddenAssumptionsPhrases ?? [], dim: DIMENSIONS[0] },
+    { phrases: h.avoidedQuestionsPhrases ?? [], dim: DIMENSIONS[1] },
+    { phrases: h.symptomPhrases ?? [], dim: DIMENSIONS[4] },
+  ];
+
+  for (const { phrases, dim } of mapping) {
+    for (const phrase of phrases) {
+      if (phrase && text.includes(phrase)) {
+        spans.push({ phrase, dimKey: dim.key, hlBg: dim.hlBg, hlPulse: dim.hlPulse, label: dim.label });
+      }
+    }
+  }
+  return spans;
+}
+
+interface Segment {
+  text: string;
+  highlight?: HighlightSpan;
+}
+
+function segmentText(text: string, spans: HighlightSpan[]): Segment[] {
+  if (!spans.length) return [{ text }];
+
+  // sort spans by first occurrence in text, longest first on tie
+  const sorted = [...spans].sort((a, b) => {
+    const ia = text.indexOf(a.phrase);
+    const ib = text.indexOf(b.phrase);
+    if (ia !== ib) return ia - ib;
+    return b.phrase.length - a.phrase.length;
+  });
+
+  const segments: Segment[] = [];
+  let cursor = 0;
+
+  for (const span of sorted) {
+    const idx = text.indexOf(span.phrase, cursor);
+    if (idx === -1 || idx < cursor) continue;
+    if (idx > cursor) segments.push({ text: text.slice(cursor, idx) });
+    segments.push({ text: span.phrase, highlight: span });
+    cursor = idx + span.phrase.length;
+  }
+
+  if (cursor < text.length) segments.push({ text: text.slice(cursor) });
+  return segments;
+}
+
+function HighlightedText({
+  text,
+  result,
+  activeKey,
+  onClickHighlight,
+}: {
+  text: string;
+  result: AnalysisResult;
+  activeKey: string | null;
+  onClickHighlight: (key: typeof DIMENSIONS[number]["key"]) => void;
+}) {
+  const spans = buildHighlightMap(text, result);
+  const segments = segmentText(text, spans);
+
   return (
-    <div className={`rounded-xl border border-stone-200 bg-white p-5 space-y-3 ${wide ? "md:col-span-2" : ""}`}>
+    <div className="rounded-xl border border-stone-200 bg-white px-5 py-4 text-base leading-loose whitespace-pre-wrap break-words">
+      {segments.map((seg, i) =>
+        seg.highlight ? (
+          <mark
+            key={i}
+            onClick={() => onClickHighlight(seg.highlight!.dimKey)}
+            title={seg.highlight.label}
+            className={`cursor-pointer rounded px-0.5 border ${seg.highlight.hlBg} transition-all ${
+              activeKey === seg.highlight.dimKey
+                ? `ring-2 ${seg.highlight.hlPulse}`
+                : "hover:opacity-80"
+            }`}
+          >
+            {seg.text}
+          </mark>
+        ) : (
+          <span key={i}>{seg.text}</span>
+        )
+      )}
+    </div>
+  );
+}
+
+function SkeletonCard() {
+  return (
+    <div className="rounded-xl border border-stone-200 bg-white p-5 space-y-3">
       <div className="skeleton h-3 w-20 rounded" />
       <div className="space-y-2">
         <div className="skeleton h-3 w-full rounded" />
@@ -32,9 +132,7 @@ function SkeletonResult() {
         <div className="skeleton h-5 w-3/4 rounded" />
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <SkeletonCard key={i} />
-        ))}
+        {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)}
       </div>
     </div>
   );
@@ -45,12 +143,15 @@ export default function App() {
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [activeKey, setActiveKey] = useState<string | null>(null);
+  const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   async function handleAnalyze() {
     if (!text.trim()) return;
     setLoading(true);
     setError(null);
     setResult(null);
+    setActiveKey(null);
     try {
       const res = await analyzeText(text.trim());
       setResult(res);
@@ -59,6 +160,12 @@ export default function App() {
     } finally {
       setLoading(false);
     }
+  }
+
+  function handleClickHighlight(key: typeof DIMENSIONS[number]["key"]) {
+    setActiveKey(key);
+    const el = cardRefs.current[key];
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   return (
@@ -71,25 +178,28 @@ export default function App() {
       </header>
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-        <div className="bg-white rounded-xl border border-stone-200 p-5 space-y-4">
-          <textarea
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="粘贴广告文案、HR 邮件、网红文章、合同条款……"
-            rows={6}
-            className="w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-base leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-stone-400 focus:bg-white transition-colors placeholder:text-stone-400"
-          />
-          <div className="flex items-center justify-between gap-4">
-            <span className="text-xs text-stone-400">{text.length > 0 ? `${text.length} 字` : ""}</span>
-            <button
-              onClick={handleAnalyze}
-              disabled={loading || !text.trim()}
-              className="w-full sm:w-auto px-8 py-2.5 bg-stone-900 text-white rounded-lg text-sm font-semibold hover:bg-stone-700 active:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-            >
-              {loading ? "分析中…" : "开始分析"}
-            </button>
+        {/* 输入区 */}
+        {!result && !loading && (
+          <div className="bg-white rounded-xl border border-stone-200 p-5 space-y-4">
+            <textarea
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="粘贴广告文案、HR 邮件、网红文章、合同条款……"
+              rows={6}
+              className="w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-base leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-stone-400 focus:bg-white transition-colors placeholder:text-stone-400"
+            />
+            <div className="flex items-center justify-between gap-4">
+              <span className="text-xs text-stone-400">{text.length > 0 ? `${text.length} 字` : ""}</span>
+              <button
+                onClick={handleAnalyze}
+                disabled={loading || !text.trim()}
+                className="w-full sm:w-auto px-8 py-2.5 bg-stone-900 text-white rounded-lg text-sm font-semibold hover:bg-stone-700 active:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              >
+                开始分析
+              </button>
+            </div>
           </div>
-        </div>
+        )}
 
         {error && (
           <div className="rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
@@ -101,16 +211,51 @@ export default function App() {
 
         {result && !loading && (
           <div className="space-y-4 fade-in">
+            {/* 原文高亮区 */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <p className="text-xs text-stone-400 font-medium">原文（点击高亮部分跳转到对应分析）</p>
+                <button
+                  onClick={() => { setResult(null); setActiveKey(null); }}
+                  className="text-xs text-stone-400 hover:text-stone-600 transition-colors"
+                >
+                  重新输入 →
+                </button>
+              </div>
+              <HighlightedText
+                text={text}
+                result={result}
+                activeKey={activeKey}
+                onClickHighlight={handleClickHighlight}
+              />
+              {result.highlights && (
+                <div className="flex flex-wrap gap-2 mt-1">
+                  {[
+                    { key: "hiddenAssumptionsPhrases" as HighlightKey, label: "隐藏前提", bg: "bg-rose-100 text-rose-700 border-rose-200" },
+                    { key: "avoidedQuestionsPhrases" as HighlightKey, label: "回避的问题", bg: "bg-orange-100 text-orange-700 border-orange-200" },
+                    { key: "symptomPhrases" as HighlightKey, label: "症状所在", bg: "bg-violet-100 text-violet-700 border-violet-200" },
+                  ].filter(({ key }) => (result.highlights?.[key]?.length ?? 0) > 0).map(({ label, bg }) => (
+                    <span key={label} className={`text-[10px] px-2 py-0.5 rounded border font-medium ${bg}`}>{label}</span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* 诚实版本 */}
             <div className="rounded-xl border-2 border-stone-900 bg-stone-900 text-white px-6 py-5">
               <p className="text-[10px] font-bold uppercase tracking-[0.15em] mb-3 opacity-50">诚实版本</p>
               <p className="text-lg leading-loose">{result.honestVersion}</p>
             </div>
 
+            {/* 六维分析 */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {DIMENSIONS.map(({ key, label, color }, idx) => (
                 <div
                   key={key}
-                  className="rounded-xl border border-stone-200 bg-white px-5 py-4 fade-in"
+                  ref={(el) => { cardRefs.current[key] = el; }}
+                  className={`rounded-xl border bg-white px-5 py-4 fade-in transition-all duration-300 ${
+                    activeKey === key ? "border-stone-400 shadow-md ring-2 ring-stone-300" : "border-stone-200"
+                  }`}
                   style={{ animationDelay: `${idx * 60}ms` }}
                 >
                   <p className={`text-[10px] font-bold uppercase tracking-[0.15em] mb-3 ${color}`}>{label}</p>

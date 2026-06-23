@@ -24,6 +24,11 @@ const SYSTEM_PROMPT = `你是一个商业与消费文化文本分析助手。
 - 不扩展到政治敏感议题。
 - 如果文本涉及政治、公共政策、族群、宗教等敏感内容，拒绝分析并提示仅支持商业、职场、消费文化文本。
 
+同时，在 highlights 字段中，从原文中摘录触发各维度分析的关键短语（2-6个字，必须是原文的原话子串，不要改写）：
+- hiddenAssumptionsPhrases：触发"隐藏前提"的原文短语，数组，最多4条
+- avoidedQuestionsPhrases：触发"回避的问题"的原文短语，数组，最多4条
+- symptomPhrases：触发"症状所在"的原文短语，数组，最多4条
+
 JSON结构：
 {
   "hiddenAssumptions": [],
@@ -33,7 +38,12 @@ JSON结构：
   "symptom": [],
   "honestVersion": "",
   "anotherPossibility": [],
-  "disclaimer": ""
+  "disclaimer": "",
+  "highlights": {
+    "hiddenAssumptionsPhrases": [],
+    "avoidedQuestionsPhrases": [],
+    "symptomPhrases": []
+  }
 }`;
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
