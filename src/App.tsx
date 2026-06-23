@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { analyzeText, type AnalysisResult } from "./lib/claude";
+import ShareCard from "./components/ShareCard";
 
 const DIMENSIONS = [
   { key: "hiddenAssumptions" as const, label: "隐藏前提", color: "text-rose-600", highlightKey: "hiddenAssumptionsPhrases" as const, hlBg: "bg-rose-100 border-rose-300", hlPulse: "ring-rose-400" },
@@ -215,12 +216,15 @@ export default function App() {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <p className="text-xs text-stone-400 font-medium">原文（点击高亮部分跳转到对应分析）</p>
-                <button
-                  onClick={() => { setResult(null); setActiveKey(null); }}
-                  className="text-xs text-stone-400 hover:text-stone-600 transition-colors"
-                >
-                  重新输入 →
-                </button>
+                <div className="flex items-center gap-3">
+                  <ShareCard text={text} result={result} />
+                  <button
+                    onClick={() => { setResult(null); setActiveKey(null); }}
+                    className="text-xs text-stone-400 hover:text-stone-600 transition-colors"
+                  >
+                    重新输入 →
+                  </button>
+                </div>
               </div>
               <HighlightedText
                 text={text}
