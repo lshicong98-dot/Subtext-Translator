@@ -37,8 +37,8 @@ JSON结构：
 }`;
 
 const client = new OpenAI({
-  baseURL: process.env.OPENAI_BASE_URL,
-  apiKey: process.env.OPENAI_API_KEY,
+  baseURL: (process.env.OPENAI_BASE_URL || "").trim(),
+  apiKey: (process.env.OPENAI_API_KEY || "").trim().replace(/\s+/g, ""),
 });
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
