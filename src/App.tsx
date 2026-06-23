@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { analyzeText, type AnalysisResult } from "./lib/claude";
+import { analyzeText, FetchFailedError, type AnalysisResult } from "./lib/claude";
 import ShareCard from "./components/ShareCard";
 
 const DIMENSIONS = [
@@ -145,6 +145,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [activeKey, setActiveKey] = useState<string | null>(null);
+  const [fetchFailed, setFetchFailed] = useState(false);
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   async function handleAnalyze() {
@@ -153,11 +154,17 @@ export default function App() {
     setError(null);
     setResult(null);
     setActiveKey(null);
+    setFetchFailed(false);
     try {
       const res = await analyzeText(text.trim());
       setResult(res);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "分析失败，请重试");
+      if (e instanceof FetchFailedError) {
+        setFetchFailed(true);
+        setError(e.message);
+      } else {
+        setError(e instanceof Error ? e.message : "分析失败，请重试");
+      }
     } finally {
       setLoading(false);
     }
@@ -185,7 +192,7 @@ export default function App() {
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder="粘贴广告文案、HR 邮件、网红文章、合同条款……"
+              placeholder="粘贴广告文案、HR 邮件、网红文章、合同条款……&#10;也可以直接粘贴网页 URL"
               rows={6}
               className="w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-base leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-stone-400 focus:bg-white transition-colors placeholder:text-stone-400"
             />
@@ -203,8 +210,11 @@ export default function App() {
         )}
 
         {error && (
-          <div className="rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
-            {error}
+          <div className={`rounded-xl border px-5 py-4 text-sm ${fetchFailed ? "border-amber-200 bg-amber-50 text-amber-800" : "border-red-200 bg-red-50 text-red-700"}`}>
+            <p>{error}</p>
+            {fetchFailed && (
+              <p className="mt-2 text-amber-600">提示：公众号、知乎等平台需要登录才能抓取，建议手动复制文章内容粘贴。</p>
+            )}
           </div>
         )}
 

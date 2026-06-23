@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import OpenAI from "openai";
+import * as cheerio from "cheerio";
 
 const SYSTEM_PROMPT = `你是一个商业与消费文化文本分析助手。
 请分析用户提供的文本，但不要分析政治敏感内容。
@@ -46,6 +47,66 @@ JSON结构：
   }
 }`;
 
+function isURL(input: string): boolean {
+  try {
+    const url = new URL(input.trim());
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function extractMainText($: cheerio.CheerioAPI): string {
+  // 移除无用标签
+  $("script, style, nav, header, footer, aside, iframe, noscript, [class*='ad'], [id*='ad'], [class*='menu'], [class*='sidebar']").remove();
+
+  // 优先取 article / main / 正文容器
+  const candidates = [
+    "article",
+    "main",
+    "[class*='content']",
+    "[class*='article']",
+    "[class*='post']",
+    "[class*='detail']",
+    "#content",
+    "#main",
+    "body",
+  ];
+
+  for (const selector of candidates) {
+    const el = $(selector).first();
+    if (el.length) {
+      const text = el.text().replace(/\s+/g, " ").trim();
+      if (text.length > 200) return text.slice(0, 3000);
+    }
+  }
+
+  return $("body").text().replace(/\s+/g, " ").trim().slice(0, 3000);
+}
+
+async function fetchPageText(url: string): Promise<string> {
+  const res = await fetch(url, {
+    headers: {
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+    },
+    signal: AbortSignal.timeout(8000),
+  });
+
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+  const contentType = res.headers.get("content-type") || "";
+  if (!contentType.includes("html")) throw new Error("不支持的内容类型");
+
+  const html = await res.text();
+  const $ = cheerio.load(html);
+  const text = extractMainText($);
+
+  if (text.length < 50) throw new Error("页面内容太少，无法分析");
+  return text;
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -60,12 +121,34 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: "内容不支持分析" });
   }
 
+  const input = text.trim();
+  let analysisText = input;
+  let fetchedFromURL = false;
+
+  // 如果是 URL，先抓取正文
+  if (isURL(input)) {
+    try {
+      analysisText = await fetchPageText(input);
+      fetchedFromURL = true;
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : "抓取失败";
+      return res.status(422).json({
+        error: `无法抓取该页面（${msg}），请手动复制文章内容粘贴分析。`,
+        fetchFailed: true,
+      });
+    }
+  }
+
+  if (!analysisText.trim()) {
+    return res.status(400).json({ error: "内容不支持分析" });
+  }
+
   try {
     const response = await client.chat.completions.create({
       model: "gpt-5.5",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
-        { role: "user", content: text.trim() + "\n\n请以JSON格式返回分析结果。" },
+        { role: "user", content: analysisText + "\n\n请以JSON格式返回分析结果。" },
       ],
       response_format: { type: "json_object" },
     });
@@ -73,7 +156,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const raw = response.choices[0]?.message?.content;
     if (!raw) return res.status(500).json({ error: "分析失败，请重试" });
 
-    return res.status(200).json(JSON.parse(raw));
+    const result = JSON.parse(raw);
+    if (fetchedFromURL) result._fetchedFromURL = true;
+    return res.status(200).json(result);
   } catch (e) {
     console.error(e);
     return res.status(500).json({ error: "分析失败，请重试" });

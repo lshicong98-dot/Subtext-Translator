@@ -12,6 +12,14 @@ export interface AnalysisResult {
     avoidedQuestionsPhrases: string[];
     symptomPhrases: string[];
   };
+  _fetchedFromURL?: boolean;
+}
+
+export class FetchFailedError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "FetchFailedError";
+  }
 }
 
 export async function analyzeText(text: string): Promise<AnalysisResult> {
@@ -24,6 +32,7 @@ export async function analyzeText(text: string): Promise<AnalysisResult> {
   const data = await res.json();
 
   if (!res.ok) {
+    if (data.fetchFailed) throw new FetchFailedError(data.error);
     throw new Error(data.error || "分析失败，请重试");
   }
 
