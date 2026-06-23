@@ -1,0 +1,358 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content":
+    - /url: "#geist-skip-nav"
+  - main [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - generic [ref=e9]:
+            - link "lshicong98-dot's projects Hobby" [ref=e10] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects
+              - img [ref=e11]
+              - generic [ref=e12]:
+                - generic [ref=e13]: lshicong98-dot's projects
+                - generic [ref=e14]: Hobby
+            - button [ref=e15] [cursor=pointer]:
+              - img [ref=e17]
+          - button "Find… F" [ref=e20]:
+            - generic [ref=e22]:
+              - img [ref=e24]
+              - generic [ref=e26]: Find…
+              - generic [ref=e28]: F
+        - navigation [ref=e30]:
+          - generic [ref=e33]:
+            - link "Other Overview" [ref=e34] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator
+              - img "Other" [ref=e36]:
+                - img "Other" [ref=e37]
+              - generic [ref=e39]: Overview
+            - link "Deployments" [ref=e40] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/deployments
+              - img [ref=e42]
+              - generic [ref=e45]: Deployments
+            - link "Logs" [ref=e46] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/logs
+              - img [ref=e48]
+              - generic [ref=e51]: Logs
+            - link "Analytics" [ref=e52] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/analytics
+              - img [ref=e54]
+              - generic [ref=e57]: Analytics
+            - link "Speed Insights" [ref=e58] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/speed-insights
+              - img [ref=e60]
+              - generic [ref=e63]: Speed Insights
+            - link "Observability" [ref=e64] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/observability
+              - img [ref=e66]
+              - generic [ref=e69]: Observability
+              - img [ref=e71]
+            - link "Firewall" [ref=e73] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/firewall
+              - img [ref=e75]
+              - generic [ref=e79]: Firewall
+              - img [ref=e81]
+            - link "CDN" [ref=e83] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/cdn
+              - img [ref=e85]
+              - generic [ref=e88]: CDN
+              - img [ref=e90]
+            - separator [ref=e92]
+            - link "Environment Variables" [ref=e93] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/settings/environment-variables
+              - img [ref=e95]
+              - generic [ref=e98]: Environment Variables
+            - link "Domains" [ref=e99] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/settings/domains
+              - img [ref=e101]
+              - generic [ref=e104]: Domains
+            - link "Connect Beta" [ref=e105] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/connect
+              - img [ref=e107]
+              - generic [ref=e109]:
+                - generic [ref=e110]: Connect
+                - generic [ref=e111]: Beta
+            - link "Integrations" [ref=e112] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/settings/integrations
+              - img [ref=e114]
+              - generic [ref=e117]: Integrations
+            - link "Storage" [ref=e118] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/stores
+              - img [ref=e120]
+              - generic [ref=e123]: Storage
+            - link "Flags" [ref=e124] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/flags
+              - img [ref=e126]
+              - generic [ref=e129]: Flags
+              - img [ref=e131]
+            - link "Agent" [ref=e133] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/agent
+              - img [ref=e135]
+              - generic [ref=e138]: Agent
+              - img [ref=e140]
+            - link "AI Gateway" [ref=e142] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/ai-gateway
+              - img [ref=e144]
+              - generic [ref=e147]: AI Gateway
+              - img [ref=e149]
+            - link "Sandboxes" [ref=e151] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/sandboxes
+              - img [ref=e153]
+              - generic [ref=e156]: Sandboxes
+              - img [ref=e158]
+            - link "Workflows" [ref=e160] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/workflows
+              - img [ref=e162]
+              - generic [ref=e165]: Workflows
+            - separator [ref=e166]
+            - link "Usage" [ref=e167] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/usage
+              - img [ref=e169]
+              - generic [ref=e172]: Usage
+            - link "Support" [ref=e173] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/support
+              - img [ref=e175]
+              - generic [ref=e178]: Support
+            - link "Settings" [ref=e179] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/settings
+              - img [ref=e181]
+              - generic [ref=e184]: Settings
+              - img [ref=e186]
+        - generic [ref=e192]:
+          - button "Avatar for lshicong98-dot lshicong98-dot" [ref=e193] [cursor=pointer]:
+            - img "Avatar for lshicong98-dot" [ref=e194]:
+              - img "Avatar for lshicong98-dot" [ref=e195]
+            - generic [ref=e197]: lshicong98-dot
+            - img [ref=e199]
+          - button "notifications" [ref=e203] [cursor=pointer]:
+            - generic [ref=e205]:
+              - img
+      - button [ref=e207] [cursor=pointer]:
+        - img [ref=e208]
+    - generic [ref=e211]:
+      - generic [ref=e212]:
+        - generic [ref=e215]:
+          - link "Other subtext-translator" [ref=e216] [cursor=pointer]:
+            - /url: /lshicong98-dots-projects/subtext-translator
+            - img "Other" [ref=e217]:
+              - img "Other" [ref=e218]
+            - generic [ref=e220]: subtext-translator
+          - button [ref=e221] [cursor=pointer]:
+            - img [ref=e223]
+          - link "Back to team view" [ref=e227] [cursor=pointer]:
+            - /url: /lshicong98-dots-projects/~/deployments
+            - img [ref=e229]
+        - generic [ref=e233]: Deployments
+      - generic [ref=e237]:
+        - generic [ref=e238]:
+          - combobox [ref=e240]:
+            - generic [ref=e241]:
+              - generic:
+                - img
+              - searchbox "All Branches…" [ref=e242]
+              - button "Open menu" [ref=e243] [cursor=pointer]:
+                - img [ref=e244]
+          - combobox [ref=e247]:
+            - generic [ref=e248]:
+              - generic:
+                - img
+              - searchbox "All Authors…" [ref=e249]
+              - button "Open menu" [ref=e250] [cursor=pointer]:
+                - img [ref=e251]
+          - button "Menu" [ref=e255] [cursor=pointer]:
+            - generic [ref=e257]:
+              - generic [ref=e259]: All Environments
+              - img [ref=e261]
+          - button "Select Date Range" [ref=e267] [cursor=pointer]:
+            - img [ref=e269]
+            - generic [ref=e271]: Select Date Range
+          - generic [ref=e272]:
+            - button "Filter by deployment status. 6 of 7 statuses selected" [ref=e276] [cursor=pointer]:
+              - generic [ref=e277]:
+                - generic [ref=e283]: Status
+                - generic "6 of 7 statuses selected" [ref=e284]: 6/7
+              - img [ref=e287]
+            - button "Deployments actions" [ref=e290] [cursor=pointer]:
+              - img [ref=e293]
+        - generic [ref=e296]:
+          - generic [ref=e297] [cursor=pointer]:
+            - generic [ref=e298]:
+              - link "View deployment subtext-translator-heffx3671-lshicong98-dots-projects.vercel.app" [ref=e299]:
+                - /url: /lshicong98-dots-projects/subtext-translator/HMGVSVfkhjUce7iRWSKHhi4xMk4E
+              - 'link "fix: init client inside handler, add debug log" [ref=e303]':
+                - /url: /lshicong98-dots-projects/subtext-translator/HMGVSVfkhjUce7iRWSKHhi4xMk4E
+              - generic [ref=e304]:
+                - generic "This deployment is ready." [ref=e305]:
+                  - generic [ref=e309]: Ready
+                - generic [ref=e310]: 14s
+              - link "Production" [ref=e314]:
+                - /url: https://subtext-translator-heffx3671-lshicong98-dots-projects.vercel.app
+                - img [ref=e315]
+                - text: Production
+            - generic [ref=e317]:
+              - link "c94b45d" [ref=e319]:
+                - /url: https://github.com/lshicong98-dot/Subtext-Translator/commit/c94b45de0ef72770237d192ed4ac5d20d21c80b7
+                - img [ref=e320]
+                - generic [ref=e322]: c94b45d
+              - link "main" [ref=e324]:
+                - /url: https://github.com/lshicong98-dot/Subtext-Translator/tree/main
+                - img [ref=e325]
+                - generic [ref=e327]: main
+              - generic [ref=e328]:
+                - generic [ref=e330]: 49m ago
+                - img "lshicong98-dot Avatar" [ref=e335]:
+                  - img "lshicong98-dot Avatar" [ref=e336]
+            - button "Deployment Actions" [ref=e338]:
+              - img [ref=e341]
+          - generic [ref=e343] [cursor=pointer]:
+            - generic [ref=e344]:
+              - link "View deployment subtext-translator-k4ituu1z9-lshicong98-dots-projects.vercel.app" [ref=e345]:
+                - /url: /lshicong98-dots-projects/subtext-translator/2mjaS766F6cF8iUYpoQUQnhUp8NV
+              - 'link "fix: fallback baseURL if env var missing" [ref=e349]':
+                - /url: /lshicong98-dots-projects/subtext-translator/2mjaS766F6cF8iUYpoQUQnhUp8NV
+              - generic [ref=e350]:
+                - generic "This deployment is ready." [ref=e351]:
+                  - generic [ref=e355]: Ready
+                - generic [ref=e356]: 14s
+              - link "Production" [ref=e360]:
+                - /url: https://subtext-translator-k4ituu1z9-lshicong98-dots-projects.vercel.app
+                - img [ref=e361]
+                - text: Production
+            - generic [ref=e363]:
+              - link "a24db98" [ref=e365]:
+                - /url: https://github.com/lshicong98-dot/Subtext-Translator/commit/a24db98de3a152568c81c20ca1f89376e6a0ee9c
+                - img [ref=e366]
+                - generic [ref=e368]: a24db98
+              - link "main" [ref=e370]:
+                - /url: https://github.com/lshicong98-dot/Subtext-Translator/tree/main
+                - img [ref=e371]
+                - generic [ref=e373]: main
+              - generic [ref=e374]:
+                - generic [ref=e376]: 52m ago
+                - img "lshicong98-dot Avatar" [ref=e381]:
+                  - img "lshicong98-dot Avatar" [ref=e382]
+            - button "Deployment Actions" [ref=e384]:
+              - img [ref=e387]
+          - generic [ref=e389] [cursor=pointer]:
+            - generic [ref=e390]:
+              - link "View deployment subtext-translator-2a2tg4as5-lshicong98-dots-projects.vercel.app" [ref=e391]:
+                - /url: /lshicong98-dots-projects/subtext-translator/E9iPpPnLxet9TqPdonRbjD1QTkKm
+              - 'link "fix: add .env to gitignore" [ref=e395]':
+                - /url: /lshicong98-dots-projects/subtext-translator/E9iPpPnLxet9TqPdonRbjD1QTkKm
+              - generic [ref=e396]:
+                - generic "This deployment is ready." [ref=e397]:
+                  - generic [ref=e401]: Ready
+                - generic [ref=e402]: 14s
+              - link "Production" [ref=e406]:
+                - /url: https://subtext-translator-2a2tg4as5-lshicong98-dots-projects.vercel.app
+                - img [ref=e407]
+                - text: Production
+            - generic [ref=e409]:
+              - link "4667366" [ref=e411]:
+                - /url: https://github.com/lshicong98-dot/Subtext-Translator/commit/466736629c03f5ff0aca4c7c16f6401b41b078b2
+                - img [ref=e412]
+                - generic [ref=e414]: "4667366"
+              - link "main" [ref=e416]:
+                - /url: https://github.com/lshicong98-dot/Subtext-Translator/tree/main
+                - img [ref=e417]
+                - generic [ref=e419]: main
+              - generic [ref=e420]:
+                - generic [ref=e422]: 1h ago
+                - img "lshicong98-dot Avatar" [ref=e427]:
+                  - img "lshicong98-dot Avatar" [ref=e428]
+            - button "Deployment Actions" [ref=e430]:
+              - img [ref=e433]
+          - generic [ref=e435] [cursor=pointer]:
+            - generic [ref=e436]:
+              - link "View deployment subtext-translator-jvoxewmys-lshicong98-dots-projects.vercel.app" [ref=e437]:
+                - /url: /lshicong98-dots-projects/subtext-translator/AwtoNPS2aqpW3PVdcZLVsWJSUa4e
+              - 'link "init: 怪话翻译器零阶版本" [ref=e441]':
+                - /url: /lshicong98-dots-projects/subtext-translator/AwtoNPS2aqpW3PVdcZLVsWJSUa4e
+              - generic [ref=e442]:
+                - generic "This deployment is ready." [ref=e443]:
+                  - generic [ref=e447]: Ready
+                - generic [ref=e448]: 20s
+              - link "Production" [ref=e452]:
+                - /url: https://subtext-translator-jvoxewmys-lshicong98-dots-projects.vercel.app
+                - img [ref=e453]
+                - text: Production
+            - generic [ref=e455]:
+              - link "Redeploy of 24tSP3gtC" [ref=e456]:
+                - /url: /lshicong98-dots-projects/subtext-translator/24tSP3gtC35A4vLonpkZPrRw494o
+                - img [ref=e457]
+                - generic [ref=e459]: Redeploy of 24tSP3gtC
+              - generic [ref=e460]:
+                - generic [ref=e462]: 2h ago
+                - img "lshicong98-dot Avatar" [ref=e466]:
+                  - img "lshicong98-dot Avatar" [ref=e467]
+            - button "Deployment Actions" [ref=e469]:
+              - img [ref=e472]
+          - generic [ref=e474] [cursor=pointer]:
+            - generic [ref=e475]:
+              - link "View deployment subtext-translator-cdyhjiio5-lshicong98-dots-projects.vercel.app" [ref=e476]:
+                - /url: /lshicong98-dots-projects/subtext-translator/24tSP3gtC35A4vLonpkZPrRw494o
+              - 'link "init: 怪话翻译器零阶版本" [ref=e480]':
+                - /url: /lshicong98-dots-projects/subtext-translator/24tSP3gtC35A4vLonpkZPrRw494o
+              - generic [ref=e481]:
+                - generic "This deployment is ready." [ref=e482]:
+                  - generic [ref=e486]: Ready
+                - generic [ref=e487]: 18s
+              - link "Production" [ref=e491]:
+                - /url: https://subtext-translator-cdyhjiio5-lshicong98-dots-projects.vercel.app
+                - img [ref=e492]
+                - text: Production
+            - generic [ref=e494]:
+              - link "Redeploy of BJvSf9GF6" [ref=e495]:
+                - /url: /lshicong98-dots-projects/subtext-translator/BJvSf9GF6fGV1GCLhPxMnfp8zVBG
+                - img [ref=e496]
+                - generic [ref=e498]: Redeploy of BJvSf9GF6
+              - generic [ref=e499]:
+                - generic [ref=e501]: 2h ago
+                - img "lshicong98-dot Avatar" [ref=e505]:
+                  - img "lshicong98-dot Avatar" [ref=e506]
+            - button "Deployment Actions" [ref=e508]:
+              - img [ref=e511]
+          - generic [ref=e513] [cursor=pointer]:
+            - generic [ref=e514]:
+              - link "View deployment subtext-translator-c0psox66u-lshicong98-dots-projects.vercel.app" [ref=e515]:
+                - /url: /lshicong98-dots-projects/subtext-translator/BJvSf9GF6fGV1GCLhPxMnfp8zVBG
+              - 'link "init: 怪话翻译器零阶版本" [ref=e519]':
+                - /url: /lshicong98-dots-projects/subtext-translator/BJvSf9GF6fGV1GCLhPxMnfp8zVBG
+              - generic [ref=e520]:
+                - generic "This deployment is ready." [ref=e521]:
+                  - generic [ref=e525]: Ready
+                - generic [ref=e526]: 21s
+              - link "Production" [ref=e530]:
+                - /url: https://subtext-translator-c0psox66u-lshicong98-dots-projects.vercel.app
+                - img [ref=e531]
+                - text: Production
+            - generic [ref=e533]:
+              - link "f67d08c" [ref=e535]:
+                - /url: https://github.com/lshicong98-dot/Subtext-Translator/commit/f67d08ce15d99a64da9fa99b0c804e7ed5663569
+                - img [ref=e536]
+                - generic [ref=e538]: f67d08c
+              - link "main" [ref=e540]:
+                - /url: https://github.com/lshicong98-dot/Subtext-Translator/tree/main
+                - img [ref=e541]
+                - generic [ref=e543]: main
+              - generic [ref=e544]:
+                - generic [ref=e546]: 4h ago
+                - img "lshicong98-dot Avatar" [ref=e550]:
+                  - img "lshicong98-dot Avatar" [ref=e551]
+            - button "Deployment Actions" [ref=e553]:
+              - img [ref=e556]
+        - generic [ref=e558]:
+          - paragraph [ref=e559]:
+            - text: Deployment Retention is enabled for this project — some deployments will be deleted after a set time period.
+            - link "Learn more" [ref=e560] [cursor=pointer]:
+              - /url: /docs/security/deployment-retention
+              - text: Learn more
+              - img [ref=e561]
+          - button "View Recently Deleted" [ref=e563] [cursor=pointer]:
+            - generic [ref=e564]: View Recently Deleted
+  - alert [ref=e566]
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - img

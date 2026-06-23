@@ -1,0 +1,260 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content":
+    - /url: "#geist-skip-nav"
+  - main [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - generic [ref=e9]:
+            - link "lshicong98-dot's projects Hobby" [ref=e10] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects
+              - img [ref=e11]
+              - generic [ref=e12]:
+                - generic [ref=e13]: lshicong98-dot's projects
+                - generic [ref=e14]: Hobby
+            - button [ref=e15] [cursor=pointer]:
+              - img [ref=e17]
+          - button "Find… F" [ref=e20]:
+            - generic [ref=e22]:
+              - img [ref=e24]
+              - generic [ref=e26]: Find…
+              - generic [ref=e28]: F
+        - navigation [ref=e30]:
+          - generic [ref=e33]:
+            - link "Other Overview" [ref=e320] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator
+              - img "Other" [ref=e321]:
+                - img "Other" [ref=e322]
+              - generic [ref=e38]: Overview
+            - link "Deployments" [ref=e39] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/deployments
+              - img [ref=e41]
+              - generic [ref=e44]: Deployments
+            - link "Logs" [ref=e45] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/logs
+              - img [ref=e47]
+              - generic [ref=e50]: Logs
+            - link "Analytics" [ref=e51] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/analytics
+              - img [ref=e53]
+              - generic [ref=e56]: Analytics
+            - link "Speed Insights" [ref=e57] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/speed-insights
+              - img [ref=e59]
+              - generic [ref=e62]: Speed Insights
+            - link "Observability" [ref=e63] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/observability
+              - img [ref=e65]
+              - generic [ref=e68]: Observability
+              - img [ref=e70]
+            - link "Firewall" [ref=e72] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/firewall
+              - img [ref=e74]
+              - generic [ref=e78]: Firewall
+              - img [ref=e80]
+            - link "CDN" [ref=e82] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/cdn
+              - img [ref=e84]
+              - generic [ref=e87]: CDN
+              - img [ref=e89]
+            - separator [ref=e91]
+            - link "Environment Variables" [ref=e92] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/settings/environment-variables
+              - img [ref=e94]
+              - generic [ref=e97]: Environment Variables
+            - link "Domains" [ref=e98] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/settings/domains
+              - img [ref=e100]
+              - generic [ref=e103]: Domains
+            - link "Connect Beta" [ref=e104] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/connect
+              - img [ref=e106]
+              - generic [ref=e108]:
+                - generic [ref=e109]: Connect
+                - generic [ref=e110]: Beta
+            - link "Integrations" [ref=e111] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/settings/integrations
+              - img [ref=e113]
+              - generic [ref=e116]: Integrations
+            - link "Storage" [ref=e117] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/stores
+              - img [ref=e119]
+              - generic [ref=e122]: Storage
+            - link "Flags" [ref=e123] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/flags
+              - img [ref=e125]
+              - generic [ref=e128]: Flags
+              - img [ref=e130]
+            - link "Agent" [ref=e132] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/agent
+              - img [ref=e134]
+              - generic [ref=e137]: Agent
+              - img [ref=e139]
+            - link "AI Gateway" [ref=e141] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/ai-gateway
+              - img [ref=e143]
+              - generic [ref=e146]: AI Gateway
+              - img [ref=e148]
+            - link "Sandboxes" [ref=e150] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/sandboxes
+              - img [ref=e152]
+              - generic [ref=e155]: Sandboxes
+              - img [ref=e157]
+            - link "Workflows" [ref=e159] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/workflows
+              - img [ref=e161]
+              - generic [ref=e164]: Workflows
+            - separator [ref=e165]
+            - link "Usage" [ref=e166] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/usage
+              - img [ref=e168]
+              - generic [ref=e171]: Usage
+            - link "Support" [ref=e172] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/support
+              - img [ref=e174]
+              - generic [ref=e177]: Support
+            - link "Settings" [ref=e178] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/settings
+              - img [ref=e180]
+              - generic [ref=e183]: Settings
+              - img [ref=e185]
+        - generic [ref=e189]:
+          - button "Avatar for lshicong98-dot lshicong98-dot" [ref=e325] [cursor=pointer]:
+            - img "Avatar for lshicong98-dot" [ref=e326]:
+              - img "Avatar for lshicong98-dot" [ref=e327]
+            - generic [ref=e329]: lshicong98-dot
+            - img [ref=e331]
+          - button "notifications" [ref=e334] [cursor=pointer]:
+            - generic [ref=e336]:
+              - img
+      - button [ref=e195] [cursor=pointer]:
+        - img [ref=e196]
+    - generic [ref=e199]:
+      - generic [ref=e200]:
+        - generic [ref=e203]:
+          - link "Other subtext-translator" [ref=e337] [cursor=pointer]:
+            - /url: /lshicong98-dots-projects/subtext-translator
+            - img "Other" [ref=e338]:
+              - img "Other" [ref=e339]
+            - generic [ref=e207]: subtext-translator
+          - button [ref=e208] [cursor=pointer]:
+            - img [ref=e210]
+          - link "Back to team view" [ref=e214] [cursor=pointer]:
+            - /url: /lshicong98-dots-projects/~/settings/environment-variables
+            - img [ref=e216]
+        - generic [ref=e220]: Environment Variables
+      - generic [ref=e228]:
+        - generic [ref=e230]:
+          - generic [ref=e231]:
+            - heading "Environment Variables" [level=2] [ref=e232]
+            - paragraph [ref=e233]:
+              - text: Store API keys, tokens, and config securely.
+              - link "Learn more" [ref=e234] [cursor=pointer]:
+                - /url: /docs/environment-variables
+                - text: Learn more
+                - img [ref=e235]
+          - generic [ref=e237]:
+            - button "Link Shared Variable" [ref=e239] [cursor=pointer]:
+              - generic [ref=e240]: Link Shared Variable
+            - button "Add Environment Variable" [ref=e241] [cursor=pointer]:
+              - generic [ref=e242]: Add Environment Variable
+        - tablist [ref=e243]:
+          - tab "Project" [selected] [ref=e244] [cursor=pointer]
+          - tab "Shared" [ref=e245] [cursor=pointer]
+        - generic [ref=e246]:
+          - generic [ref=e248]:
+            - searchbox "Search" [ref=e249]
+            - img [ref=e251]
+          - combobox [ref=e254]:
+            - generic [ref=e341]:
+              - searchbox [ref=e342]: All Environments
+              - button "Open menu" [ref=e343] [cursor=pointer]:
+                - img [ref=e344]
+          - combobox [ref=e256]:
+            - generic [ref=e257]:
+              - generic:
+                - img
+              - searchbox "All Editors…" [ref=e258]
+              - button "Open menu" [ref=e259] [cursor=pointer]:
+                - img [ref=e260]
+          - generic [ref=e262]:
+            - generic [ref=e264]:
+              - combobox "Filter variables by status" [ref=e265] [cursor=pointer]:
+                - option "All Variables" [selected]
+                - option "Needs Attention"
+              - generic:
+                - img
+            - generic [ref=e267]:
+              - generic:
+                - img
+              - combobox [ref=e268] [cursor=pointer]:
+                - option "Sort by…" [disabled]
+                - option "Last Updated" [selected]
+                - option "Name"
+                - option "Type"
+              - generic:
+                - img
+        - generic [ref=e269]:
+          - generic [ref=e348]:
+            - generic [ref=e516]:
+              - generic [ref=e517]:
+                - img [ref=e520]
+                - generic [ref=e522]:
+                  - generic [ref=e524]:
+                    - button "OPENAI_BASE_URL" [ref=e526] [cursor=pointer]:
+                      - generic "OPENAI_BASE_URL" [ref=e527]:
+                        - generic [ref=e529]: OPENAI_BASE_URL
+                    - generic [ref=e530]: Sensitive
+                  - generic [ref=e534]: Production and Preview
+              - generic [ref=e536]:
+                - generic [ref=e538]:
+                  - generic [ref=e540] [cursor=pointer]:
+                    - generic [ref=e541]: Updated
+                    - text: just now
+                  - img [ref=e543]
+                - button "Menu" [ref=e546] [cursor=pointer]:
+                  - img [ref=e551]
+            - generic [ref=e554]:
+              - generic [ref=e555]:
+                - img [ref=e558]
+                - generic [ref=e560]:
+                  - generic [ref=e562]:
+                    - button "OPENAI_API_KEY" [ref=e564] [cursor=pointer]:
+                      - generic "OPENAI_API_KEY" [ref=e565]:
+                        - generic [ref=e567]: OPENAI_API_KEY
+                    - generic [ref=e568]: Sensitive
+                  - generic [ref=e572]: Production and Preview
+              - generic [ref=e574]:
+                - generic [ref=e576]:
+                  - generic [ref=e578] [cursor=pointer]:
+                    - generic [ref=e579]: Updated
+                    - text: 2h ago
+                  - img [ref=e582]
+                - button "Menu" [ref=e585] [cursor=pointer]:
+                  - img [ref=e590]
+          - generic [ref=e313]:
+            - generic [ref=e428] [cursor=pointer]:
+              - checkbox [checked] [ref=e429]
+              - img [ref=e431]
+            - generic [ref=e315]:
+              - text: Enable access to
+              - link "System Environment Variables" [ref=e316] [cursor=pointer]:
+                - /url: /docs/environment-variables/system-environment-variables
+                - text: System Environment Variables
+                - img [ref=e317]
+  - alert [ref=e319]
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - img
+  - 'alertdialog "success: Updated Environment Variable successfully. A new deployment is needed for changes to take effect." [ref=e592]':
+    - generic [ref=e593]:
+      - generic [ref=e594]:
+        - generic [ref=e595]: "success:"
+        - generic [ref=e596]: Updated Environment Variable successfully. A new deployment is needed for changes to take effect.
+      - generic [ref=e597]:
+        - button "Dismiss" [ref=e598] [cursor=pointer]:
+          - generic [ref=e599]: Dismiss
+        - button "Redeploy" [ref=e600] [cursor=pointer]:
+          - generic [ref=e601]: Redeploy

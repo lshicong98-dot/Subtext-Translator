@@ -1,0 +1,195 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content":
+    - /url: "#geist-skip-nav"
+  - main [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - generic [ref=e9]:
+            - link "lshicong98-dot's projects Hobby" [ref=e10] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects
+              - img [ref=e11]
+              - generic [ref=e12]:
+                - generic [ref=e13]: lshicong98-dot's projects
+                - generic [ref=e14]: Hobby
+            - button [ref=e15] [cursor=pointer]:
+              - img [ref=e17]
+          - button "Find… F" [ref=e20]:
+            - generic [ref=e22]:
+              - img [ref=e24]
+              - generic [ref=e26]: Find…
+              - generic [ref=e28]: F
+        - navigation [ref=e30]:
+          - generic [ref=e33]:
+            - link "Other Overview" [ref=e34] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator
+              - img "Other" [ref=e36]:
+                - img "Other" [ref=e37]
+              - generic [ref=e39]: Overview
+            - link "Deployments" [ref=e40] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/deployments
+              - img [ref=e42]
+              - generic [ref=e45]: Deployments
+            - link "Logs" [ref=e46] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/logs
+              - img [ref=e48]
+              - generic [ref=e51]: Logs
+            - link "Analytics" [ref=e52] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/analytics
+              - img [ref=e54]
+              - generic [ref=e57]: Analytics
+            - link "Speed Insights" [ref=e58] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/speed-insights
+              - img [ref=e60]
+              - generic [ref=e63]: Speed Insights
+            - link "Observability" [ref=e64] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/observability
+              - img [ref=e66]
+              - generic [ref=e69]: Observability
+              - img [ref=e71]
+            - link "Firewall" [ref=e73] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/firewall
+              - img [ref=e75]
+              - generic [ref=e79]: Firewall
+              - img [ref=e81]
+            - link "CDN" [ref=e83] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/cdn
+              - img [ref=e85]
+              - generic [ref=e88]: CDN
+              - img [ref=e90]
+            - separator [ref=e92]
+            - link "Environment Variables" [ref=e93] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/settings/environment-variables
+              - img [ref=e95]
+              - generic [ref=e98]: Environment Variables
+            - link "Domains" [ref=e99] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/settings/domains
+              - img [ref=e101]
+              - generic [ref=e104]: Domains
+            - link "Connect Beta" [ref=e105] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/connect
+              - img [ref=e107]
+              - generic [ref=e109]:
+                - generic [ref=e110]: Connect
+                - generic [ref=e111]: Beta
+            - link "Integrations" [ref=e112] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/settings/integrations
+              - img [ref=e114]
+              - generic [ref=e117]: Integrations
+            - link "Storage" [ref=e118] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/stores
+              - img [ref=e120]
+              - generic [ref=e123]: Storage
+            - link "Flags" [ref=e124] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/flags
+              - img [ref=e126]
+              - generic [ref=e129]: Flags
+              - img [ref=e131]
+            - link "Agent" [ref=e133] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/agent
+              - img [ref=e135]
+              - generic [ref=e138]: Agent
+              - img [ref=e140]
+            - link "AI Gateway" [ref=e142] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/ai-gateway
+              - img [ref=e144]
+              - generic [ref=e147]: AI Gateway
+              - img [ref=e149]
+            - link "Sandboxes" [ref=e151] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/sandboxes
+              - img [ref=e153]
+              - generic [ref=e156]: Sandboxes
+              - img [ref=e158]
+            - link "Workflows" [ref=e160] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/workflows
+              - img [ref=e162]
+              - generic [ref=e165]: Workflows
+            - separator [ref=e166]
+            - link "Usage" [ref=e167] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/usage
+              - img [ref=e169]
+              - generic [ref=e172]: Usage
+            - link "Support" [ref=e173] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/support
+              - img [ref=e175]
+              - generic [ref=e178]: Support
+            - link "Settings" [ref=e179] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/settings
+              - img [ref=e181]
+              - generic [ref=e184]: Settings
+              - img [ref=e186]
+        - generic [ref=e192]:
+          - button "Avatar for lshicong98-dot lshicong98-dot" [ref=e193] [cursor=pointer]:
+            - img "Avatar for lshicong98-dot" [ref=e194]:
+              - img "Avatar for lshicong98-dot" [ref=e195]
+            - generic [ref=e197]: lshicong98-dot
+            - img [ref=e199]
+          - button "notifications" [ref=e203] [cursor=pointer]:
+            - generic [ref=e205]:
+              - img
+      - button [ref=e207] [cursor=pointer]:
+        - img [ref=e208]
+    - generic [ref=e211]:
+      - generic [ref=e645]:
+        - generic [ref=e648]:
+          - link "Other subtext-translator" [ref=e649] [cursor=pointer]:
+            - /url: /lshicong98-dots-projects/subtext-translator
+            - img "Other" [ref=e650]:
+              - img "Other" [ref=e651]
+            - generic [ref=e653]: subtext-translator
+          - button [ref=e654] [cursor=pointer]:
+            - img [ref=e656]
+          - link "Back to team view" [ref=e660] [cursor=pointer]:
+            - /url: /lshicong98-dots-projects/~/deployments
+            - img [ref=e662]
+        - generic [ref=e664]:
+          - generic [ref=e665]:
+            - link "Deployments" [ref=e666] [cursor=pointer]:
+              - /url: /lshicong98-dots-projects/subtext-translator/deployments
+            - img [ref=e667]
+          - generic [ref=e669]:
+            - generic [ref=e672]: DjNjLeZwF
+            - button "Copy ID" [ref=e674] [cursor=pointer]:
+              - generic [ref=e675]:
+                - img [ref=e677]
+                - img [ref=e680]
+      - generic [ref=e683]:
+        - generic [ref=e685]:
+          - link "Deployment" [ref=e686] [cursor=pointer]:
+            - /url: /lshicong98-dots-projects/subtext-translator/DjNjLeZwFvgmv1tji4BkGMmKPTpY
+          - link "Logs" [ref=e687] [cursor=pointer]:
+            - /url: /lshicong98-dots-projects/subtext-translator/DjNjLeZwFvgmv1tji4BkGMmKPTpY/logs
+          - link "Resources" [ref=e688] [cursor=pointer]:
+            - /url: /lshicong98-dots-projects/subtext-translator/DjNjLeZwFvgmv1tji4BkGMmKPTpY/resources
+          - link "Source" [ref=e689] [cursor=pointer]:
+            - /url: /lshicong98-dots-projects/subtext-translator/DjNjLeZwFvgmv1tji4BkGMmKPTpY/source
+          - link "Open Graph" [ref=e690] [cursor=pointer]:
+            - /url: /lshicong98-dots-projects/subtext-translator/DjNjLeZwFvgmv1tji4BkGMmKPTpY/og
+        - generic [ref=e691]:
+          - generic [ref=e693]:
+            - heading "Deployment Details" [level=3] [ref=e696]
+            - generic [ref=e705]:
+              - generic [ref=e706]:
+                - generic [ref=e708]: Created
+                - generic [ref=e712]: Status
+                - generic [ref=e716]: Duration
+                - generic [ref=e720]: Environment
+              - generic [ref=e724]: Domains
+              - generic [ref=e730]: Source
+            - button [disabled] [ref=e738] [cursor=pointer]
+          - generic [ref=e742]:
+            - heading [level=2] [ref=e744]
+            - heading [level=2] [ref=e746]
+            - heading [level=2] [ref=e748]
+  - alert [ref=e566]
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - img
+  - status [ref=e763]:
+    - generic [ref=e765]:
+      - generic [ref=e766]: "success:"
+      - generic [ref=e767]: Deployment created.
+      - button "Dismiss toast" [ref=e769] [cursor=pointer]:
+        - img [ref=e771]
