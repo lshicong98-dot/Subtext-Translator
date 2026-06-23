@@ -36,10 +36,10 @@ JSON结构：
   "disclaimer": ""
 }`;
 
-const client = new OpenAI({
-  baseURL: (process.env.OPENAI_BASE_URL || "").trim(),
-  apiKey: (process.env.OPENAI_API_KEY || "").trim().replace(/\s+/g, ""),
-});
+const baseURL = (process.env.OPENAI_BASE_URL || "https://heyroute.ai/v1").trim();
+const apiKey = (process.env.OPENAI_API_KEY || "").trim().replace(/\s+/g, "");
+
+const client = new OpenAI({ baseURL, apiKey });
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
