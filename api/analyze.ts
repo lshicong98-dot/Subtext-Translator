@@ -45,8 +45,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const apiKey = (process.env.OPENAI_API_KEY || "").trim().replace(/\s+/g, "");
   const client = new OpenAI({ baseURL, apiKey });
 
-  console.log("baseURL:", baseURL, "apiKey length:", apiKey.length);
-
   const { text } = req.body;
   if (!text || typeof text !== "string" || !text.trim()) {
     return res.status(400).json({ error: "内容不支持分析" });
