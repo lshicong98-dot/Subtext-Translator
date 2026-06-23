@@ -36,15 +36,16 @@ JSON结构：
   "disclaimer": ""
 }`;
 
-const baseURL = (process.env.OPENAI_BASE_URL || "https://heyroute.ai/v1").trim();
-const apiKey = (process.env.OPENAI_API_KEY || "").trim().replace(/\s+/g, "");
-
-const client = new OpenAI({ baseURL, apiKey });
-
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
+
+  const baseURL = (process.env.OPENAI_BASE_URL || "https://heyroute.ai/v1").trim();
+  const apiKey = (process.env.OPENAI_API_KEY || "").trim().replace(/\s+/g, "");
+  const client = new OpenAI({ baseURL, apiKey });
+
+  console.log("baseURL:", baseURL, "apiKey length:", apiKey.length);
 
   const { text } = req.body;
   if (!text || typeof text !== "string" || !text.trim()) {
